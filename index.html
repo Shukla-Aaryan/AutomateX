@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutomateX | AI automation for finance, compliance and operations</title>
+<meta name="description" content="AutomateX builds AI automation for Indian SMEs and startups, and teaches teams to do it themselves with practical AI courses.">
+<meta name="theme-color" content="#0b0818">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0818; --panel:#14102a; --line:#2a2350; --text:#ece9fb; --muted:#a49fc7;
+  --violet:#8b5cf6; --blue:#4f8cff; --teal:#2dd4bf; --glow:rgba(139,92,246,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;
+  background-image:radial-gradient(900px 500px at 80% -5%,rgba(139,92,246,.25),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(79,140,255,.12),transparent 60%);
+  background-repeat:no-repeat}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+.lead{color:var(--muted);max-width:60ch;font-size:18px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(11,8,24,.7);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--violet),var(--blue));box-shadow:0 0 18px var(--glow);display:block}
+.links{display:flex;gap:28px;align-items:center}
+.links a{text-decoration:none;color:var(--muted);font-size:15px}
+.links a:hover{color:var(--text)}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:600}
+.btn.primary{background:linear-gradient(135deg,#7c4dff,#5b6cff);color:#fff;box-shadow:0 8px 28px var(--glow)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{border-color:var(--violet)}
+.links .btn{padding:9px 18px;color:#fff}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,66px);font-weight:800;margin-bottom:20px}
+.hero p{color:var(--muted);font-size:19px;max-width:48ch;margin-bottom:30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.map{background:linear-gradient(160deg,rgba(32,24,66,.85),rgba(16,12,36,.9));border:1px solid var(--line);border-radius:22px;padding:18px 18px 10px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(139,92,246,.15)}
+.map-head{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+.live{color:var(--teal)}
+.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.map svg{width:100%;height:auto;display:block}
+.flow{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:10 8;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-72}}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:8px 4px 10px}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+
+/* trust strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.strip div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.02);font-size:15px;color:var(--muted)}
+.strip strong{display:block;color:var(--text);font-size:16px}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{font-size:21px;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul{margin:14px 0 0 18px;color:var(--muted);font-size:14.5px}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.4)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;counter-reset:s}
+.step{padding:0 22px 0 0;position:relative;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue));font-weight:700;margin-bottom:16px;position:relative;z-index:1}
+.step:after{content:"";position:absolute;top:19px;left:38px;right:0;height:2px;background:var(--line)}
+.step:last-child:after{display:none}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+
+/* courses */
+.courses{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.course-list{display:grid;gap:12px}
+.course{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 22px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.course strong{display:block;font-size:16.5px}
+.course span{color:var(--muted);font-size:14px}
+.tag{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--teal);color:var(--teal);white-space:nowrap}
+
+/* team */
+.team{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.person{display:flex;gap:18px}
+.avatar{flex:none;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--violet),var(--teal));display:grid;place-items:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:24px}
+.role{color:var(--teal);font-size:14.5px;margin-bottom:8px;font-weight:500}
+
+/* contact */
+.contact{background:linear-gradient(160deg,rgba(124,77,255,.22),rgba(79,140,255,.1));border:1px solid var(--line);border-radius:26px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+form{display:grid;gap:12px}
+label{font-size:14px;color:var(--muted)}
+input,textarea,select{width:100%;margin-top:5px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(8,6,20,.7);color:var(--text);font:inherit}
+textarea{min-height:100px;resize:vertical}
+.note{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(max-width:860px){
+  .hero-grid,.courses,.contact,.team{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .step:after{display:none}
+  .links a:not(.btn){display:none}
+  .contact{padding:28px}
+  section{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){.flow,.live:before{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top"><i></i>AutomateX</a>
+      <div class="links">
+        <a href="#services">Services</a>
+        <a href="#process">How we work</a>
+        <a href="#courses">Courses</a>
+        <a href="#team">Team</a>
+        <a class="btn primary" href="#contact">Book a free audit</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>We automate the repetitive work that slows your business down.</h1>
+        <p>AutomateX builds AI systems for finance, compliance, IT operations and everyday workflows, and trains your team to run them.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Book a free workflow audit</a>
+          <a class="btn ghost" href="#services">See what we automate</a>
+        </div>
+      </div>
+
+      <div class="map" aria-label="Illustration of an automated workflow routing work through intake, classify, review and deliver stages">
+        <div class="map-head"><span>Workflow routing map</span><span class="live">Live demo</span></div>
+        <svg viewBox="0 0 520 280" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+            <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#7aa7ff"/></linearGradient>
+            <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
+          </defs>
+          <g fill="#a49fc7" font-size="13" font-family="Figtree,sans-serif" text-anchor="middle">
+            <text x="40" y="24">Intake</text><text x="170" y="24">Classify</text><text x="300" y="24">Review</text><text x="430" y="24">Deliver</text>
+          </g>
+          <g stroke="#2a2350" stroke-width="2"><line x1="40" y1="40" x2="40" y2="240"/><line x1="170" y1="40" x2="170" y2="240"/><line x1="300" y1="40" x2="300" y2="240"/><line x1="430" y1="40" x2="430" y2="240"/></g>
+          <path class="flow" stroke="url(#g1)" d="M40 90 C105 90 105 80 170 80 S235 110 300 110 S365 130 430 130"/>
+          <path class="flow" stroke="url(#g2)" style="animation-delay:-.8s" d="M40 140 C105 140 105 150 170 150 S235 150 300 160 S365 140 430 135"/>
+          <path class="flow" stroke="url(#g3)" style="animation-delay:-1.6s" d="M40 195 C105 195 105 205 170 205 S235 215 300 215 S365 160 430 140"/>
+          <g fill="#0b0818" stroke="#8b5cf6" stroke-width="2"><rect x="32" y="60" width="16" height="160" rx="8"/><rect x="162" y="60" width="16" height="160" rx="8"/><rect x="292" y="60" width="16" height="160" rx="8"/></g>
+          <circle cx="430" cy="135" r="24" fill="#14102a" stroke="#2dd4bf" stroke-width="2.5"/>
+          <path d="M419 135l8 8 14-16" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#a49fc7" font-size="12" font-family="Figtree,sans-serif" text-anchor="middle"><text x="40" y="262">Invoices, emails, forms</text><text x="300" y="262">Human approves exceptions</text></g>
+        </svg>
+        <div class="legend"><span><b style="background:#8b5cf6"></b>Finance docs</span><span><b style="background:#4f8cff"></b>Compliance checks</span><span><b style="background:#2dd4bf"></b>IT tickets</span></div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div><strong>Built for India</strong>SMEs and startups, GST and local tools in mind</div>
+      <div><strong>Engineer plus finance</strong>Technical build and business risk covered</div>
+      <div><strong>Human in the loop</strong>People approve what matters</div>
+      <div><strong>Your team learns too</strong>Courses alongside every build</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <h2>What we automate</h2>
+    <p class="lead">We start with the tasks your team repeats every week and turn them into reliable systems.</p>
+    <div class="grid">
+      <article class="card"><div class="ico">₹</div><h3>Finance operations</h3><p>Less manual entry, faster closes, fewer errors.</p>
+        <ul><li>Invoice and bill data extraction</li><li>Reconciliation and expense checks</li><li>Payment reminders and MIS reports</li></ul></article>
+      <article class="card"><div class="ico">🛡</div><h3>Compliance and risk</h3><p>Stay on top of deadlines and paperwork without chasing people.</p>
+        <ul><li>Document checks against your rules</li><li>Deadline tracking and alerts</li><li>Audit-ready records</li></ul></article>
+      <article class="card"><div class="ico">⚙</div><h3>IT operations</h3><p>Handle routine requests automatically and escalate the rest.</p>
+        <ul><li>Ticket triage and routing</li><li>Onboarding and access workflows</li><li>Monitoring summaries</li></ul></article>
+      <article class="card"><div class="ico">🔀</div><h3>Business workflows</h3><p>Connect the tools you already use so work moves by itself.</p>
+        <ul><li>Lead capture and follow-up</li><li>Approvals across email, Sheets and WhatsApp</li><li>Custom AI assistants for your team</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <h2>How we work</h2>
+    <p class="lead">A clear path from "we waste hours on this" to a running system.</p>
+    <div class="steps">
+      <div class="step"><h3>Audit</h3><p>We map your workflows and find what is worth automating, with the time and cost saved.</p></div>
+      <div class="step"><h3>Design</h3><p>You get a plan, a fixed price and a risk review before any build starts.</p></div>
+      <div class="step"><h3>Build</h3><p>We build, test with your real data and keep a person in control of key decisions.</p></div>
+      <div class="step"><h3>Run and train</h3><p>We monitor, improve and train your team to use and extend the system.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="wrap courses">
+    <div>
+      <h2>Learn to automate with AI</h2>
+      <p class="lead" style="margin-bottom:24px">Practical, project-based courses for professionals and teams. You finish with something working, not just notes.</p>
+      <a class="btn ghost" href="#contact">Join the course waitlist</a>
+    </div>
+    <div class="course-list">
+      <div class="course"><div><strong>AI for Finance Professionals</strong><span>Automate reports, reconciliations and analysis</span></div><span class="tag">Coming soon</span></div>
+      <div class="course"><div><strong>Workflow Automation for Teams</strong><span>Connect tools and remove manual handoffs</span></div><span class="tag">Coming soon</span></div>
+      <div class="course"><div><strong>Build Your First AI Agent</strong><span>For developers: LLMs, APIs and deployment</span></div><span class="tag">Coming soon</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <h2>Two founders, two skill sets</h2>
+    <p class="lead">One builds the technology. The other makes sure it solves a real business problem safely.</p>
+    <div class="team">
+      <article class="card person"><div class="avatar">A</div><div>
+        <h3>[Your Name]</h3><div class="role">Co-founder, Technology and Product</div>
+        <p>AI engineering, backend systems, integrations, cloud infrastructure and security.</p></div></article>
+      <article class="card person"><div class="avatar">B</div><div>
+        <h3>[Brother's Name]</h3><div class="role">Co-founder, Finance, Business and Risk</div>
+        <p>Financial analysis, process design, compliance, pricing and client relationships.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Book a free workflow audit</h2>
+        <p class="lead">Tell us what eats your team's time. We will reply within one business day with where AI can help and what it would cost.</p>
+        <p class="note" style="margin-top:22px">Prefer email? <a href="mailto:hello@automatex.in">hello@automatex.in</a></p>
+      </div>
+      <form id="f" onsubmit="send(event)">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Company<input name="company" autocomplete="organization"></label>
+        <label>What would you like to automate?<textarea name="msg" required></textarea></label>
+        <button class="btn primary" type="submit">Send request</button>
+        <p class="note" id="status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> AutomateX. All rights reserved.</span>
+    <span>AI-powered business automation</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// Contact form: opens the visitor's email app with the message filled in.
+// CHANGE this to your real email address.
+var TO = 'hello@automatex.in';
+function send(e){
+  e.preventDefault();
+  var d = new FormData(e.target);
+  var body = 'Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nCompany: '+d.get('company')+'\n\n'+d.get('msg');
+  location.href = 'mailto:'+TO+'?subject='+encodeURIComponent('Workflow audit request from '+d.get('name'))+'&body='+encodeURIComponent(body);
+  document.getElementById('status').textContent = 'Opening your email app. If nothing opens, write to '+TO+'.';
+}
+</script>
+</body>
+</html>
